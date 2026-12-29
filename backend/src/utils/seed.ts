@@ -19,7 +19,7 @@ async function seed() {
 
   const admin = await User.create({
     name: 'Arjun Mehta',
-    email: 'admin@smartservice.in',
+    email: 'admin@gharsetu.in',
     password: 'Password@123',
     role: 'admin',
     phone: '9876543210',
@@ -27,7 +27,7 @@ async function seed() {
 
   const customer = await User.create({
     name: 'Priya Sharma',
-    email: 'customer@smartservice.in',
+    email: 'customer@gharsetu.in',
     password: 'Password@123',
     role: 'customer',
     phone: '9820112233',
@@ -47,7 +47,7 @@ async function seed() {
   const providers = await User.create([
     {
       name: 'Rajesh Verma',
-      email: 'rajesh.ac@smartservice.in',
+      email: 'rajesh.ac@gharsetu.in',
       password: 'Password@123',
       role: 'provider',
       phone: '9811223344',
@@ -58,7 +58,7 @@ async function seed() {
     },
     {
       name: 'Suresh Nair',
-      email: 'suresh.plumb@smartservice.in',
+      email: 'suresh.plumb@gharsetu.in',
       password: 'Password@123',
       role: 'provider',
       phone: '9845001122',
@@ -69,7 +69,7 @@ async function seed() {
     },
     {
       name: 'Ananya Deshmukh',
-      email: 'ananya.clean@smartservice.in',
+      email: 'ananya.clean@gharsetu.in',
       password: 'Password@123',
       role: 'provider',
       phone: '9765432109',
@@ -85,7 +85,7 @@ async function seed() {
       title: 'Split AC Jet Foam Service & Gas Check',
       description:
         'Complete indoor & outdoor unit deep jet cleaning, cooling coil sanitization, drain pipe flush, and refrigerant pressure check.',
-      category: 'AC Repair & HVAC',
+      category: 'AC Repair & Service',
       images: [
         'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=80',
       ],
@@ -145,7 +145,7 @@ async function seed() {
       title: 'Residential Electrical Wiring & MCB Upgrade',
       description:
         'Certified electrician for switchboard installation, MCB/RCCB tripping diagnosis, ceiling fan mounting, and inverter wiring.',
-      category: 'Electrical',
+      category: 'Electrician',
       images: [
         'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1000&q=80',
       ],

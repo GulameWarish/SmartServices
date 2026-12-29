@@ -59,10 +59,10 @@ export function HomePage() {
         <div className="text-center">
           <span className="text-xs font-bold uppercase tracking-wider text-royal">Simple Process</span>
           <h2 className="mt-2 font-display text-3xl font-extrabold text-navy">
-            How SmartService Works
+            How GharSetu Works
           </h2>
           <p className="mx-auto mt-2 max-w-xl text-sm text-muted">
-            Book a verified professional in under 60 seconds with transparent pricing and live status updates.
+            Book a verified professional in under 60 seconds with transparent INR pricing and live status updates.
           </p>
         </div>
 
@@ -136,14 +136,14 @@ export function HomePage() {
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <span className="text-xs font-bold uppercase tracking-wider text-emeraldBrand">
-              Why SmartService
+              Why Choose GharSetu
             </span>
             <h2 className="mt-2 font-display text-3xl font-extrabold text-navy">
               Built for Trust, Speed &amp; Transparent INR Pricing
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted">
               Whether it&apos;s an urgent AC breakdown in peak summer or commercial HVAC duct sanitization,
-              SmartService pairs you with vetted experts at standardised prices.
+              GharSetu pairs you with vetted experts at standardised prices.
             </p>
             <div className="mt-7 grid gap-4 sm:grid-cols-2">
               {[
@@ -263,7 +263,7 @@ export function HomePage() {
               Ready to book your next service?
             </h2>
             <p className="mt-2 text-sm text-slate-300">
-              Discover verified technicians near you or join SmartService as a service partner.
+              Discover verified technicians near you or join GharSetu as a service partner.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

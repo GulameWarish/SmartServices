@@ -53,7 +53,7 @@ export function LoginPage() {
             <ShieldCheck className="h-4 w-4" /> Trusted by 25,000+ households across India
           </span>
           <h2 className="mt-2 font-display text-2xl font-bold text-navy">
-            Welcome back to SmartService
+            Welcome back to GharSetu
           </h2>
           <p className="mt-1 text-sm text-muted">
             Track upcoming bookings, manage saved addresses, and download Razorpay receipts.

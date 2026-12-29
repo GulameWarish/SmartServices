@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import {
   listServices,
+  listCategories,
+  getProviderProfile,
   getServiceById,
   getMyServices,
   createService,
@@ -14,6 +16,8 @@ import { createServiceSchema, updateServiceSchema } from '../validators/serviceV
 const router = Router();
 
 router.get('/', listServices);
+router.get('/categories', listCategories);
+router.get('/providers/:providerId', getProviderProfile);
 router.get('/my', protect, authorize('provider', 'admin'), getMyServices);
 router.get('/:id', getServiceById);
 

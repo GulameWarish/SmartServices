@@ -1,6 +1,6 @@
-# SmartService — Online Service Booking Marketplace (Beta 0.1)
+# GharSetu — Trusted Services. Connected Homes. (Beta 0.2)
 
-A production-oriented MERN + TypeScript marketplace for discovering, booking, and paying for verified home and commercial services across India (INR ₹).
+A production-oriented MERN + TypeScript service booking marketplace for discovering, booking, and paying for verified home and commercial services across India (INR ₹).
 
 ## Project Structure
 
@@ -14,14 +14,14 @@ A production-oriented MERN + TypeScript marketplace for discovering, booking, an
 cd backend
 cp .env.example .env   # Configure MONGODB_URI and JWT_SECRET
 npm install
-npm run seed           # Seeds demo Admin, Customer, Providers & 8 Indian Services
+npm run seed           # Seeds demo Admin, Customer, Providers & Services
 npm run dev            # Starts API on http://localhost:5000
 ```
 
 Demo Accounts (Password: `Password@123`):
-- Admin: `admin@smartservice.in`
-- Customer: `customer@smartservice.in`
-- Provider: `rajesh.ac@smartservice.in`
+- Admin: `admin@gharsetu.in`
+- Customer: `customer@gharsetu.in`
+- Provider: `rajesh.ac@gharsetu.in`
 
 ### 2. Frontend
 ```bash
@@ -40,7 +40,7 @@ npm test               # Runs Vitest + Supertest integration tests with in-memor
 
 ## Cloud Deployment (Cloudflare Pages + Render + MongoDB Atlas)
 
-1. **MongoDB Atlas**: Create a free M0 cluster, whitelist Render egress IPs (or `0.0.0.0/0` with strong DB credentials), and copy the `MONGODB_URI`.
+1. **MongoDB Atlas**: Create a cluster, allow Render access, and copy `MONGODB_URI`.
 2. **Render Web Service (`backend/`)**:
    - Root Directory: `backend`
    - Build Command: `npm install && npm run build`

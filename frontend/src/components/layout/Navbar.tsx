@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { Home, Menu, X, Bell, LogOut, LayoutDashboard } from 'lucide-react';
+import { Menu, X, Bell, LogOut, LayoutDashboard } from 'lucide-react';
 import { useAuthStore } from '../../store/authStore';
+import { GharSetuLogo } from '../ui/GharSetuLogo';
 
 export function Navbar() {
   const { user, logout } = useAuthStore();
@@ -24,13 +25,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line/80 bg-white/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-royal text-white shadow-sm">
-            <Home className="h-5 w-5" />
-          </div>
-          <span className="font-display text-xl font-extrabold tracking-tight text-navy">
-            Smart<span className="text-royal">Service</span>
-          </span>
+        <Link to="/" className="flex items-center">
+          <GharSetuLogo />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">

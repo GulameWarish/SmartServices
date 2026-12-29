@@ -40,6 +40,23 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
 
+  // Basic NoSQL injection key sanitization ($ and .)
+  app.use((req, _res, next) => {
+    const sanitize = (obj: unknown): unknown => {
+      if (!obj || typeof obj !== 'object') return obj;
+      if (Array.isArray(obj)) return obj.map(sanitize);
+      const clean: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(obj)) {
+        if (!k.startsWith('$') && !k.includes('.')) {
+          clean[k] = sanitize(v);
+        }
+      }
+      return clean;
+    };
+    if (req.body && typeof req.body === 'object') req.body = sanitize(req.body);
+    next();
+  });
+
   const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 300,
@@ -60,8 +77,9 @@ export function createApp() {
   app.get('/api/health', (_req, res) => {
     res.json({
       success: true,
-      service: 'SmartService API',
-      version: '0.1.0-beta',
+      service: 'GharSetu API',
+      tagline: 'Trusted Services. Connected Homes.',
+      version: '0.2.0-beta',
       timestamp: new Date().toISOString(),
     });
   });

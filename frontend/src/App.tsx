@@ -15,6 +15,14 @@ import { ResetPasswordPage } from './pages/auth/ResetPasswordPage';
 import { CustomerDashboard } from './pages/customer/CustomerDashboard';
 import { ProviderDashboard } from './pages/provider/ProviderDashboard';
 import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { ProviderProfilePage } from './pages/ProviderProfilePage';
+import {
+  AboutPage,
+  ContactPage,
+  SupportPage,
+  PrivacyPage,
+  TermsPage,
+} from './pages/InfoPages';
 
 export default function App() {
   const fetchMe = useAuthStore((s) => s.fetchMe);
@@ -32,6 +40,12 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:id" element={<ServiceDetailPage />} />
+            <Route path="/providers/:id" element={<ProviderProfilePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/support" element={<SupportPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />

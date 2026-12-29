@@ -74,7 +74,7 @@ export function RegisterPage() {
         />
         <div className="p-5">
           <h2 className="font-display text-2xl font-bold text-navy">
-            Join SmartService India
+            Join GharSetu India
           </h2>
           <p className="mt-1 text-sm text-muted">
             Book verified home experts in seconds or grow your service business with instant leads.

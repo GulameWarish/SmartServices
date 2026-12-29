@@ -79,7 +79,7 @@ describe('SmartService API Integration Tests', () => {
       .send({
         title: 'Split AC Jet Service',
         description: 'Deep jet foam cleaning and cooling check for split AC.',
-        category: 'AC Repair & HVAC',
+        category: 'AC Repair & Service',
         price: 599,
         durationMinutes: 60,
         city: 'Bengaluru',

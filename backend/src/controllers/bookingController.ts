@@ -27,7 +27,7 @@ export const getAvailableSlots = asyncHandler(async (req: Request, res: Response
   const booked = await Booking.find({
     provider: service.provider,
     bookingDate: date,
-    status: { $in: ['pending', 'confirmed', 'in_progress'] },
+    status: { $in: ['pending', 'accepted', 'confirmed', 'in_progress'] },
   }).select('timeSlot');
 
   const bookedSet = new Set(booked.map((b) => b.timeSlot));
@@ -60,7 +60,7 @@ export const createBooking = asyncHandler(async (req: Request, res: Response) =>
     provider: service.provider,
     bookingDate,
     timeSlot,
-    status: { $in: ['pending', 'confirmed', 'in_progress'] },
+    status: { $in: ['pending', 'accepted', 'confirmed', 'in_progress'] },
   });
 
   if (conflict) {
@@ -118,7 +118,7 @@ export const getProviderBookings = asyncHandler(async (req: Request, res: Respon
 
 export const updateBookingStatus = asyncHandler(async (req: Request, res: Response) => {
   const { status, cancellationReason } = req.body as {
-    status: 'confirmed' | 'rejected' | 'in_progress' | 'completed' | 'cancelled';
+    status: 'accepted' | 'confirmed' | 'rejected' | 'in_progress' | 'completed' | 'cancelled';
     cancellationReason?: string;
   };
 

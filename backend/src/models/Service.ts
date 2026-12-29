@@ -1,14 +1,21 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
 export const SERVICE_CATEGORIES = [
-  'AC Repair & HVAC',
+  'AC Repair & Service',
+  'Electrician',
   'Plumbing',
-  'Electrical',
   'Home Cleaning',
-  'Appliance Repair',
+  'Deep Cleaning',
   'Painting',
   'Carpentry',
+  'Appliance Repair',
+  'Pest Control',
+  'CCTV Installation',
+  'HVAC Maintenance',
   'Commercial Maintenance',
+  'Water Purifier Service',
+  'Washing Machine Repair',
+  'Refrigerator Repair',
 ] as const;
 
 export type ServiceCategory = (typeof SERVICE_CATEGORIES)[number];

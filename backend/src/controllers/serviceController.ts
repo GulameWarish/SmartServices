@@ -1,26 +1,41 @@
 import { Request, Response } from 'express';
 import { Service, SERVICE_CATEGORIES } from '../models/Service';
 import { Review } from '../models/Review';
+import { User } from '../models/User';
 import { AppError } from '../utils/appError';
 import { asyncHandler } from '../utils/asyncHandler';
 
 const DEFAULT_CATEGORY_IMAGES: Record<string, string> = {
-  'AC Repair & HVAC':
+  'AC Repair & Service':
     'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1000&q=80',
+  Electrician:
+    'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1000&q=80',
   Plumbing:
     'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1000&q=80',
-  Electrical:
-    'https://images.unsplash.com/photo-1621905252507-b35492cc74b4?auto=format&fit=crop&w=1000&q=80',
   'Home Cleaning':
     'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1000&q=80',
-  'Appliance Repair':
-    'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=80',
+  'Deep Cleaning':
+    'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&fit=crop&w=1000&q=80',
   Painting:
     'https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1000&q=80',
   Carpentry:
     'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1000&q=80',
-  'Commercial Maintenance':
+  'Appliance Repair':
+    'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1000&q=80',
+  'Pest Control':
+    'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1000&q=80',
+  'CCTV Installation':
+    'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1000&q=80',
+  'HVAC Maintenance':
     'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80',
+  'Commercial Maintenance':
+    'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+  'Water Purifier Service':
+    'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=1000&q=80',
+  'Washing Machine Repair':
+    'https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=1000&q=80',
+  'Refrigerator Repair':
+    'https://images.unsplash.com/photo-1571175443880-49e1d25b2bc5?auto=format&fit=crop&w=1000&q=80',
 };
 
 export const listServices = asyncHandler(async (req: Request, res: Response) => {
@@ -111,6 +126,33 @@ export const getServiceById = asyncHandler(async (req: Request, res: Response) =
     .limit(20);
 
   res.json({ success: true, service, reviews });
+});
+
+export const listCategories = asyncHandler(async (_req: Request, res: Response) => {
+  const categories = SERVICE_CATEGORIES.map((name) => ({
+    name,
+    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+    image: DEFAULT_CATEGORY_IMAGES[name],
+  }));
+  res.json({ success: true, categories });
+});
+
+export const getProviderProfile = asyncHandler(async (req: Request, res: Response) => {
+  const provider = await User.findOne({ _id: req.params.providerId, role: 'provider' }).select(
+    'name businessName bio profileImage serviceAreas isVerifiedProvider createdAt'
+  );
+  if (!provider) throw new AppError('Service provider not found.', 404);
+
+  const [services, reviews] = await Promise.all([
+    Service.find({ provider: provider._id, isActive: true }).sort({ ratingAverage: -1 }),
+    Review.find({ provider: provider._id })
+      .populate('customer', 'name profileImage')
+      .populate('service', 'title')
+      .sort({ createdAt: -1 })
+      .limit(20),
+  ]);
+
+  res.json({ success: true, provider, services, reviews });
 });
 
 export const getMyServices = asyncHandler(async (req: Request, res: Response) => {

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Home, ShieldCheck, PhoneCall, Mail } from 'lucide-react';
+import { ShieldCheck, PhoneCall, Mail } from 'lucide-react';
+import { GharSetuLogo } from '../ui/GharSetuLogo';
 
 export function Footer() {
   return (
@@ -7,17 +8,12 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-royal text-white">
-                <Home className="h-5 w-5" />
-              </div>
-              <span className="font-display text-xl font-extrabold text-white">
-                SmartService
-              </span>
+            <Link to="/" className="inline-block">
+              <GharSetuLogo inverted />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-slate-400">
-              India&apos;s trusted marketplace for verified home &amp; commercial maintenance
-              professionals. Transparent INR pricing and guaranteed service quality.
+              Trusted Services. Connected Homes. India&apos;s marketplace for verified home &amp;
+              commercial maintenance professionals with transparent INR pricing.
             </p>
             <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
               <ShieldCheck className="h-4 w-4" />
@@ -28,21 +24,22 @@ export function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-white">Popular Services</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-              <li><Link to="/services?category=AC+Repair+%26+HVAC" className="hover:text-white">AC Repair &amp; HVAC</Link></li>
+              <li><Link to="/services?category=AC+Repair+%26+Service" className="hover:text-white">AC Repair &amp; Service</Link></li>
               <li><Link to="/services?category=Plumbing" className="hover:text-white">Plumbing Services</Link></li>
-              <li><Link to="/services?category=Electrical" className="hover:text-white">Electrical Wiring</Link></li>
-              <li><Link to="/services?category=Home+Cleaning" className="hover:text-white">Home Deep Cleaning</Link></li>
-              <li><Link to="/services?category=Appliance+Repair" className="hover:text-white">Appliance Repair</Link></li>
+              <li><Link to="/services?category=Electrician" className="hover:text-white">Electrician</Link></li>
+              <li><Link to="/services?category=Deep+Cleaning" className="hover:text-white">Deep Cleaning</Link></li>
+              <li><Link to="/services?category=Pest+Control" className="hover:text-white">Pest Control</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-white">Platform</h4>
+            <h4 className="text-sm font-semibold text-white">Company &amp; Legal</h4>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
-              <li><Link to="/services" className="hover:text-white">Browse All Services</Link></li>
-              <li><Link to="/register?role=provider" className="hover:text-white">Become a Service Pro</Link></li>
-              <li><Link to="/login" className="hover:text-white">Customer Login</Link></li>
-              <li><a href="/#faq" className="hover:text-white">FAQs &amp; Cancellation Policy</a></li>
+              <li><Link to="/about" className="hover:text-white">About GharSetu</Link></li>
+              <li><Link to="/contact" className="hover:text-white">Contact Us</Link></li>
+              <li><Link to="/support" className="hover:text-white">Help &amp; Support</Link></li>
+              <li><Link to="/privacy" className="hover:text-white">Privacy Policy</Link></li>
+              <li><Link to="/terms" className="hover:text-white">Terms &amp; Conditions</Link></li>
             </ul>
           </div>
 
@@ -55,7 +52,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-royal" />
-                <span>support@smartservice.in</span>
+                <span>support@gharsetu.in</span>
               </li>
               <li className="text-xs text-slate-400">
                 Serving Bengaluru, Mumbai, Delhi NCR, Hyderabad &amp; Pune.
@@ -65,7 +62,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
-          <p>&copy; {new Date().getFullYear()} SmartService Marketplace India. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} GharSetu India. All rights reserved.</p>
           <p>Currency: INR (₹) &middot; Payments secured by Razorpay</p>
         </div>
       </div>

@@ -2,6 +2,7 @@ import mongoose, { Document, Schema } from 'mongoose';
 
 export type BookingStatus =
   | 'pending'
+  | 'accepted'
   | 'confirmed'
   | 'in_progress'
   | 'completed'
@@ -53,7 +54,7 @@ const BookingSchema = new Schema<IBooking>(
     amountPaise: { type: Number, required: true, min: 0 },
     status: {
       type: String,
-      enum: ['pending', 'confirmed', 'in_progress', 'completed', 'cancelled', 'rejected'],
+      enum: ['pending', 'accepted', 'confirmed', 'in_progress', 'completed', 'cancelled', 'rejected'],
       default: 'pending',
       index: true,
     },

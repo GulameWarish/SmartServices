@@ -1,7 +1,7 @@
 {
-  "name": "smartservice-backend",
+  "name": "gharsetu-backend",
   "version": "1.0.0",
-  "description": "SmartService Online Service Booking Marketplace — REST API",
+  "description": "GharSetu Online Service Booking Marketplace — REST API",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",

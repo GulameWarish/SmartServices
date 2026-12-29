@@ -22,8 +22,8 @@ import {
 const MINI_CATEGORIES = [
   { name: 'Home Cleaning', short: 'Cleaning', price: '₹499', icon: Sparkles, color: 'bg-sky-50 text-sky-600' },
   { name: 'Plumbing', short: 'Plumbing', price: '₹349', icon: Wrench, color: 'bg-blue-50 text-royal' },
-  { name: 'Electrical', short: 'Electrical', price: '₹399', icon: Zap, color: 'bg-amber-50 text-amber-600' },
-  { name: 'AC Repair & HVAC', short: 'AC Repair', price: '₹599', icon: Wind, color: 'bg-cyan-50 text-cyan-600' },
+  { name: 'Electrician', short: 'Electrician', price: '₹399', icon: Zap, color: 'bg-amber-50 text-amber-600' },
+  { name: 'AC Repair & Service', short: 'AC Repair', price: '₹599', icon: Wind, color: 'bg-cyan-50 text-cyan-600' },
   { name: 'Painting', short: 'Painting', price: '₹1,499', icon: Paintbrush, color: 'bg-indigo-50 text-indigo-600' },
   { name: 'Carpentry', short: 'Carpentry', price: '₹499', icon: Hammer, color: 'bg-emerald-50 text-emeraldBrand' },
 ];
@@ -54,19 +54,18 @@ export function HeroSection() {
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-royal/20 bg-white px-3.5 py-1.5 text-xs font-semibold text-royal shadow-soft">
               <ShieldCheck className="h-3.5 w-3.5 text-emeraldBrand" />
-              <span>India&apos;s Verified Service Marketplace</span>
+              <span>Trusted Services. Connected Homes.</span>
             </div>
 
             <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.12] tracking-tight text-navy sm:text-5xl">
-              Trusted Professionals.{' '}
-              <span className="text-royal">Quality Services.</span> Right at Your Doorstep.
+              Your Home Deserves the <span className="text-royal">Best Care.</span>
             </h1>
 
             <div className="mt-4 h-1 w-14 rounded-full bg-royal" />
 
             <p className="mt-4 text-base leading-relaxed text-muted">
-              Book reliable home and commercial services with verified professionals. Simple booking,
-              transparent INR pricing and dependable service.
+              Find trusted professionals for every home service, all in one place. Transparent INR
+              pricing, verified technicians, and instant slot booking.
             </p>
 
             {/* Primary & Secondary CTAs */}
@@ -75,13 +74,13 @@ export function HeroSection() {
                 to="/services"
                 className="rounded-xl bg-royal px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-royal-hover"
               >
-                Explore Services
+                Book a Service
               </Link>
               <Link
-                to="/register?role=provider"
+                to="/services"
                 className="rounded-xl border border-line bg-white px-6 py-3 text-sm font-semibold text-navy shadow-soft transition hover:border-royal/40 hover:bg-royal-soft/40"
               >
-                Become a Provider
+                Explore Services
               </Link>
             </div>
 
